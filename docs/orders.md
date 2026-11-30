@@ -24,66 +24,66 @@ Accept: application/json
 
 ### Query Parameters
 
-| Paramètre | Type | Requis | Description |
-|-----------|------|:------:|-------------|
-| `internal_id` | string | ❌ | ID interne de la commande |
-| `external_id` | string | ❌ | ID externe de la commande |
-| `date_from` | date (YYYY-MM-DD) | ❌ | Date de début (incluse) |
-| `date_to` | date (YYYY-MM-DD) | ❌ | Date de fin (incluse) |
-| `status` | integer | ❌ | Statut (cf. enum OrderStatus) |
-| `customer_id` | integer | ❌ | ID du client |
-| `shop_id` | integer | ❌ | ID du shop (doit appartenir à l'entité) |
-| `instalment` | integer | ❌ | Type d'échéancier (cf. enum Instalment) |
-| `with_insurance` | boolean | ❌ | Filtrer les commandes avec assurance |
-| `search_text` | string | ❌ | Recherche sur prénom/nom du client |
-| `per_page` | integer (1–100) | ❌ | Éléments par page (défaut : 15) |
+| Paramètre        | Type              | Requis | Description                             |
+| ---------------- | ----------------- | :----: | --------------------------------------- |
+| `internal_id`    | string            |   ❌   | ID interne de la commande               |
+| `external_id`    | string            |   ❌   | ID externe de la commande               |
+| `date_from`      | date (YYYY-MM-DD) |   ❌   | Date de début (incluse)                 |
+| `date_to`        | date (YYYY-MM-DD) |   ❌   | Date de fin (incluse)                   |
+| `status`         | integer           |   ❌   | Statut (cf. enum OrderStatus)           |
+| `customer_id`    | integer           |   ❌   | ID du client                            |
+| `shop_id`        | integer           |   ❌   | ID du shop (doit appartenir à l'entité) |
+| `instalment`     | integer           |   ❌   | Type d'échéancier (cf. enum Instalment) |
+| `with_insurance` | boolean           |   ❌   | Filtrer les commandes avec assurance    |
+| `search_text`    | string            |   ❌   | Recherche sur prénom/nom du client      |
+| `per_page`       | integer (1–100)   |   ❌   | Éléments par page (défaut : 15)         |
 
 ### Énumérations de référence
 
 #### OrderStatus (Backed Enum: int)
 
-| Valeur | Code | Description |
-|:------:|------|-------------|
-| 1 | CART | Panier en cours |
-| 2 | PENDING | En attente de paiement |
-| 3 | PAID | Payée |
-| 4 | CANCELLED | Annulée |
-| 5 | FAILED | Échouée |
-| 6 | REIMBURSED | Remboursée |
-| 7 | ISSUED | Émise |
-| 8 | SAVED | Sauvegardée |
+| Valeur | Code       | Description            |
+| :----: | ---------- | ---------------------- |
+|   1    | CART       | Panier en cours        |
+|   2    | PENDING    | En attente de paiement |
+|   3    | PAID       | Payée                  |
+|   4    | CANCELLED  | Annulée                |
+|   5    | FAILED     | Échouée                |
+|   6    | REIMBURSED | Remboursée             |
+|   7    | ISSUED     | Émise                  |
+|   8    | SAVED      | Sauvegardée            |
 
 #### Instalment (Backed Enum: int)
 
-| Valeur | Code | Description | Nb paiements |
-|:------:|------|-------------|:------------:|
-| 1 | CB1XC | Paiement unique par carte | 1 |
-| 2 | CB1XD | Paiement unique par prélèvement | 1 |
-| 3 | CB3X | Paiement en 3 fois | 3 |
-| 4 | CB4X | Paiement en 4 fois | 4 |
-| 10 | CB10X | Paiement en 10 fois | 10 |
-| 12 | CB12X | Paiement en 12 fois | 12 |
+| Valeur | Code  | Description                     | Nb paiements |
+| :----: | ----- | ------------------------------- | :----------: |
+|   1    | CB1XC | Paiement unique par carte       |      1       |
+|   2    | CB1XD | Paiement unique par prélèvement |      1       |
+|   3    | CB3X  | Paiement en 3 fois              |      3       |
+|   4    | CB4X  | Paiement en 4 fois              |      4       |
+|   10   | CB10X | Paiement en 10 fois             |      10      |
+|   12   | CB12X | Paiement en 12 fois             |      12      |
 
 #### PaymentMethod (Backed Enum: int)
 
-| Valeur | Code API | Nom | Type |
-|:------:|----------|-----|------|
-| 1 | ALMAPAY | Alma | En ligne |
-| 2 | FLOAPAY | Floa | En ligne |
-| 3 | STRIPE | Stripe | En ligne |
-| 4 | CB | Carte Bancaire | En ligne |
-| 5 | CHECK | Chèque | Physique |
-| 6 | COD | Espèces | Physique |
-| 7 | RYFT | Ryft | En ligne |
-| 8 | BANK_TRANSFER | Virement bancaire | Physique |
+| Valeur | Code API      | Nom               | Type     |
+| :----: | ------------- | ----------------- | -------- |
+|   1    | ALMAPAY       | Alma              | En ligne |
+|   2    | FLOAPAY       | Floa              | En ligne |
+|   3    | STRIPE        | Stripe            | En ligne |
+|   4    | CB            | Carte Bancaire    | En ligne |
+|   5    | CHECK         | Chèque            | Physique |
+|   6    | COD           | Espèces           | Physique |
+|   7    | RYFT          | Ryft              | En ligne |
+|   8    | BANK_TRANSFER | Virement bancaire | Physique |
 
 #### OrderDeliveryStatus (Backed Enum: int)
 
-| Valeur | Code | Description |
-|:------:|------|-------------|
-| 1 | PENDING | En attente d'expédition |
-| 2 | SHIPPED | Expédiée |
-| 3 | DELIVERED | Livrée |
+| Valeur | Code      | Description             |
+| :----: | --------- | ----------------------- |
+|   1    | PENDING   | En attente d'expédition |
+|   2    | SHIPPED   | Expédiée                |
+|   3    | DELIVERED | Livrée                  |
 
 ### Exemples de requêtes
 
@@ -167,9 +167,9 @@ Récupère les détails complets d'une commande avec les informations du client.
 
 ### Path Parameters
 
-| Paramètre | Type | Requis | Description |
-|-----------|------|:------:|-------------|
-| `id` | integer | ✅ | ID de la commande |
+| Paramètre | Type    | Requis | Description       |
+| --------- | ------- | :----: | ----------------- |
+| `id`      | integer |   ✅   | ID de la commande |
 
 ### Réponse (200 OK)
 
@@ -249,100 +249,100 @@ Crée une nouvelle commande.
 
 ### Champs obligatoires
 
-| Champ | Type | Description |
-|-------|------|-------------|
-| `shop_id` | integer | ID du shop (doit appartenir à l'entité) |
-| `customer_id` | integer | ID du client |
-| `internal_id` | integer | Votre identifiant interne |
-| `reference` | string (max 40) | Référence unique de la commande |
-| `status` | integer | Statut initial (cf. enum OrderStatus) |
-| `payment_method` | integer | Mode de paiement (cf. enum PaymentMethod) |
-| `instalment` | integer | Échéancier (cf. enum Instalment) |
-| `subtotal` | integer | Sous-total (centimes) |
-| `refund` | integer | Remboursement (centimes) |
-| `coupons` | integer | Coupons (centimes) |
-| `discounts` | integer | Remises (centimes) |
-| `donations` | integer | Dons (centimes) |
-| `insurances` | integer | Assurances (centimes) |
-| `deliveries` | integer | Frais de livraison (centimes) |
-| `fees` | integer | Frais bancaires (centimes) |
-| `fees_services` | integer | Frais de service (centimes) |
-| `amount` | integer | Montant total TTC (centimes) |
-| `refund_club` | integer | Remboursement club (centimes) |
-| `amount_club` | integer | Montant net pour le club (centimes) |
+| Champ            | Type            | Description                               |
+| ---------------- | --------------- | ----------------------------------------- |
+| `shop_id`        | integer         | ID du shop (doit appartenir à l'entité)   |
+| `customer_id`    | integer         | ID du client                              |
+| `internal_id`    | integer         | Votre identifiant interne                 |
+| `reference`      | string (max 40) | Référence unique de la commande           |
+| `status`         | integer         | Statut initial (cf. enum OrderStatus)     |
+| `payment_method` | integer         | Mode de paiement (cf. enum PaymentMethod) |
+| `instalment`     | integer         | Échéancier (cf. enum Instalment)          |
+| `subtotal`       | integer         | Sous-total (centimes)                     |
+| `refund`         | integer         | Remboursement (centimes)                  |
+| `coupons`        | integer         | Coupons (centimes)                        |
+| `discounts`      | integer         | Remises (centimes)                        |
+| `donations`      | integer         | Dons (centimes)                           |
+| `insurances`     | integer         | Assurances (centimes)                     |
+| `deliveries`     | integer         | Frais de livraison (centimes)             |
+| `fees`           | integer         | Frais bancaires (centimes)                |
+| `fees_services`  | integer         | Frais de service (centimes)               |
+| `amount`         | integer         | Montant total TTC (centimes)              |
+| `refund_club`    | integer         | Remboursement club (centimes)             |
+| `amount_club`    | integer         | Montant net pour le club (centimes)       |
 
 ### Champs optionnels
 
-| Champ | Type | Description |
-|-------|------|-------------|
-| `external_id` | string | Identifiant externe |
-| `due_date` | date | Date d'échéance |
-| `paid_date` | date | Date de paiement |
-| `created_at` | date | Date de création (défaut : maintenant) |
-| `comment` | string | Commentaire |
-| `ip_address` | string (max 50) | Adresse IP du client |
-| `payment_url` | url (max 360) | URL de paiement |
-| `return_url` | url (max 255) | URL de retour succès |
-| `error_url` | url (max 255) | URL de retour erreur |
-| `back_url` | url (max 255) | URL de retour abandon |
-| `session_id` | string (max 255) | ID de session |
-| `channel` | string (max 255) | Canal de vente |
-| `is_archived` | boolean | Archivé ou non |
-| `delivery` | string (max 255) | Mode de livraison |
-| `relay_id` | integer | ID du point relais |
-| `migrated_date` | date | Date de migration |
-| `delivery_status` | integer | Statut livraison (cf. enum OrderDeliveryStatus) |
-| `shipping_first_name` | string (max 255) | Prénom livraison |
-| `shipping_surname` | string (max 255) | Nom livraison |
-| `shipping_street_name` | string (max 255) | Rue livraison |
-| `shipping_street_extended` | string (max 255) | Complément adresse livraison |
-| `shipping_postal_code` | string (max 32) | Code postal livraison |
-| `shipping_locality` | string (max 255) | Ville livraison |
-| `shipping_country_code` | string (max 255) | Code pays livraison |
-| `shipping_company` | string (max 255) | Société de livraison |
-| `payment_received_date` | date | Date de réception paiement |
-| `items` | array | Tableau d'articles (cf. ci-dessous) |
+| Champ                      | Type             | Description                                     |
+| -------------------------- | ---------------- | ----------------------------------------------- |
+| `external_id`              | string           | Identifiant externe                             |
+| `due_date`                 | date             | Date d'échéance                                 |
+| `paid_date`                | date             | Date de paiement                                |
+| `created_at`               | date             | Date de création (défaut : maintenant)          |
+| `comment`                  | string           | Commentaire                                     |
+| `ip_address`               | string (max 50)  | Adresse IP du client                            |
+| `payment_url`              | url (max 360)    | URL de paiement                                 |
+| `return_url`               | url (max 255)    | URL de retour succès                            |
+| `error_url`                | url (max 255)    | URL de retour erreur                            |
+| `back_url`                 | url (max 255)    | URL de retour abandon                           |
+| `session_id`               | string (max 255) | ID de session                                   |
+| `channel`                  | string (max 255) | Canal de vente                                  |
+| `is_archived`              | boolean          | Archivé ou non                                  |
+| `delivery`                 | string (max 255) | Mode de livraison                               |
+| `relay_id`                 | integer          | ID du point relais                              |
+| `migrated_date`            | date             | Date de migration                               |
+| `delivery_status`          | integer          | Statut livraison (cf. enum OrderDeliveryStatus) |
+| `shipping_first_name`      | string (max 255) | Prénom livraison                                |
+| `shipping_surname`         | string (max 255) | Nom livraison                                   |
+| `shipping_street_name`     | string (max 255) | Rue livraison                                   |
+| `shipping_street_extended` | string (max 255) | Complément adresse livraison                    |
+| `shipping_postal_code`     | string (max 32)  | Code postal livraison                           |
+| `shipping_locality`        | string (max 255) | Ville livraison                                 |
+| `shipping_country_code`    | string (max 255) | Code pays livraison                             |
+| `shipping_company`         | string (max 255) | Société de livraison                            |
+| `payment_received_date`    | date             | Date de réception paiement                      |
+| `items`                    | array            | Tableau d'articles (cf. ci-dessous)             |
 
 ### Structure d'un article (`items[]`)
 
-| Champ | Type | Description |
-|-------|------|-------------|
-| `id` | integer | Identifiant de l'article |
-| `name` | string | Nom du produit |
-| `quantity` | integer | Quantité |
-| `unit_price` | integer | Prix unitaire (centimes) |
-| `type` | integer | Type (cf. enum OrderItemType) |
-| `category` | integer | Catégorie (cf. enum OrderItemCategory) |
-| `vat_rate` | decimal | Taux de TVA (ex : 20.00) |
-| `start_date` | date | Date de début de validité |
-| `end_date` | date | Date de fin de validité |
-| `options` | object | Options supplémentaires |
-| `metadata` | object | Métadonnées du bénéficiaire |
+| Champ        | Type    | Description                            |
+| ------------ | ------- | -------------------------------------- |
+| `id`         | integer | Identifiant de l'article               |
+| `name`       | string  | Nom du produit                         |
+| `quantity`   | integer | Quantité                               |
+| `unit_price` | integer | Prix unitaire (centimes)               |
+| `type`       | integer | Type (cf. enum OrderItemType)          |
+| `category`   | integer | Catégorie (cf. enum OrderItemCategory) |
+| `vat_rate`   | decimal | Taux de TVA (ex : 20.00)               |
+| `start_date` | date    | Date de début de validité              |
+| `end_date`   | date    | Date de fin de validité                |
+| `options`    | object  | Options supplémentaires                |
+| `metadata`   | object  | Métadonnées du bénéficiaire            |
 
 #### OrderItemType (Backed Enum: int)
 
-| Valeur | Slug | Description | Montant positif |
-|:------:|------|-------------|:---------------:|
-| 1 | product | Produit | ✅ |
-| 2 | insurance | Assurance | ✅ |
-| 3 | fees | Frais | ✅ |
-| 4 | financial_fees | Frais financiers | ✅ |
-| 5 | discount | Réduction | ❌ (déduction) |
-| 6 | coupon | Coupon | ❌ (déduction) |
-| 7 | donation | Don | ✅ |
-| 8 | eticket | E-Ticket | ✅ |
-| 9 | delivery | Livraison | ✅ |
+| Valeur | Slug           | Description      | Montant positif |
+| :----: | -------------- | ---------------- | :-------------: |
+|   1    | product        | Produit          |       ✅        |
+|   2    | insurance      | Assurance        |       ✅        |
+|   3    | fees           | Frais            |       ✅        |
+|   4    | financial_fees | Frais financiers |       ✅        |
+|   5    | discount       | Réduction        | ❌ (déduction)  |
+|   6    | coupon         | Coupon           | ❌ (déduction)  |
+|   7    | donation       | Don              |       ✅        |
+|   8    | eticket        | E-Ticket         |       ✅        |
+|   9    | delivery       | Livraison        |       ✅        |
 
 #### OrderItemCategory (Backed Enum: int)
 
-| Valeur | Description | Éligible aux remises |
-|:------:|-------------|:--------------------:|
-| 1 | Adhésions / Licences | ✅ |
-| 2 | Stages | ✅ |
-| 3 | Autres | ❌ |
-| 4 | Boutique | ❌ |
-| 5 | Planning | ❌ |
-| 6 | Merchandising | ❌ |
+| Valeur | Description          | Éligible aux remises |
+| :----: | -------------------- | :------------------: |
+|   1    | Adhésions / Licences |          ✅          |
+|   2    | Stages               |          ✅          |
+|   3    | Autres               |          ❌          |
+|   4    | Boutique             |          ❌          |
+|   5    | Planning             |          ❌          |
+|   6    | Merchandising        |          ❌          |
 
 ### Exemple de requête
 
@@ -423,9 +423,9 @@ Met à jour une commande existante.
 
 ### Path Parameters
 
-| Paramètre | Type | Requis | Description |
-|-----------|------|:------:|-------------|
-| `id` | integer | ✅ | ID de la commande |
+| Paramètre | Type    | Requis | Description       |
+| --------- | ------- | :----: | ----------------- |
+| `id`      | integer |   ✅   | ID de la commande |
 
 ### Corps de la requête
 
@@ -497,12 +497,12 @@ curl -X PUT https://api.sportypay.eu/api/v1/orders/42 \
 
 ## Codes d'erreur
 
-| Code | Description |
-|:----:|-------------|
-| `200` | Requête réussie |
-| `201` | Ressource créée avec succès |
-| `401` | Authentification invalide ou manquante |
-| `404` | Commande introuvable ou accès non autorisé |
+| Code  | Description                                             |
+| :---: | ------------------------------------------------------- |
+| `200` | Requête réussie                                         |
+| `201` | Ressource créée avec succès                             |
+| `401` | Authentification invalide ou manquante                  |
+| `404` | Commande introuvable ou accès non autorisé              |
 | `422` | Erreurs de validation (détails par champ dans `errors`) |
 
 ---
@@ -517,4 +517,4 @@ curl -X PUT https://api.sportypay.eu/api/v1/orders/42 \
 
 ---
 
-*Documentation mise à jour le 2026-02-10*
+_Documentation mise à jour le 2026-02-10_

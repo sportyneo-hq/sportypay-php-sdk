@@ -1,4 +1,5 @@
 <?php
+
 namespace Sportyneo\SDK\Resources;
 
 use Sportyneo\SDK\Contracts\OrderItemCategory;
@@ -12,7 +13,7 @@ class PaymentResource extends BaseResource
     /**
      * Créer une session de paiement et obtenir l'URL du tunnel
      *
-     * @param array $data Les données du panier
+     * @param  array  $data  Les données du panier
      * @return array Les informations de la session de paiement
      */
     public function create(array $data): array
@@ -29,7 +30,7 @@ class PaymentResource extends BaseResource
         ];
 
         foreach ($requiredFields as $field => $type) {
-            if (!isset($data[$field])) {
+            if (! isset($data[$field])) {
                 throw new ValidationException("Le champ '{$field}' est requis");
             }
             $this->validateType($field, $data[$field], $type);
@@ -62,7 +63,7 @@ class PaymentResource extends BaseResource
 
         foreach ($data['items'] as $index => $item) {
             foreach ($itemRequiredFields as $field => $type) {
-                if (!isset($item[$field])) {
+                if (! isset($item[$field])) {
                     throw new ValidationException("Le champ 'items[{$index}].{$field}' est requis");
                 }
                 $this->validateType("items[{$index}].{$field}", $item[$field], $type);
@@ -84,7 +85,7 @@ class PaymentResource extends BaseResource
             // items « positifs » (produit, assurance, frais, livraison, don…) ne
             // peuvent pas être négatifs.
             $negativeAllowed = in_array($item['type'], [OrderItemType::DISCOUNT, OrderItemType::COUPON], true);
-            if (!$negativeAllowed && $item['unit_price'] < 0) {
+            if (! $negativeAllowed && $item['unit_price'] < 0) {
                 throw new ValidationException("Le champ 'items[{$index}].unit_price' ne peut pas être négatif");
             }
 
@@ -145,7 +146,7 @@ class PaymentResource extends BaseResource
             default => true,
         };
 
-        if (!$valid) {
+        if (! $valid) {
             throw new ValidationException("Le champ '{$field}' doit être de type {$type}");
         }
     }

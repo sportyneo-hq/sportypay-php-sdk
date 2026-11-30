@@ -10,11 +10,11 @@ Les clients représentent les personnes physiques qui passent des commandes aupr
 
 Liste les clients (paginée).
 
-| Paramètre query | Type | Requis | Description |
-|-----------------|------|:------:|-------------|
-| `email` | string | ❌ | Recherche exacte par email |
-| `external_id` | integer | ❌ | Recherche exacte par ID externe |
-| `search_text` | string | ❌ | Recherche textuelle sur prénom ou nom |
+| Paramètre query | Type    | Requis | Description                           |
+| --------------- | ------- | :----: | ------------------------------------- |
+| `email`         | string  |   ❌   | Recherche exacte par email            |
+| `external_id`   | integer |   ❌   | Recherche exacte par ID externe       |
+| `search_text`   | string  |   ❌   | Recherche textuelle sur prénom ou nom |
 
 **Réponse (200 OK) :**
 
@@ -56,21 +56,21 @@ Récupère un client spécifique.
 
 Crée un nouveau client.
 
-| Champ | Type | Requis | Description |
-|-------|------|:------:|-------------|
-| `external_id` | integer \| null | ✅ | Votre identifiant interne (nullable) |
-| `email` | email (max 255) | ✅ | Adresse email du client |
-| `first_name` | string (max 255) | ❌ | Prénom |
-| `surname` | string (max 255) | ❌ | Nom de famille |
-| `phone` | string (max 255) | ❌ | Téléphone |
-| `birth_date` | date (YYYY-MM-DD) | ❌ | Date de naissance |
-| `birth_locality` | string (max 255) | ❌ | Lieu de naissance |
-| `birth_code` | string (max 255) | ❌ | Code lieu de naissance |
-| `address_street` | string (max 255) | ❌ | Adresse (rue) |
-| `address_extended` | string (max 255) | ❌ | Complément d'adresse |
-| `address_code` | string (max 255) | ❌ | Code postal |
-| `address_locality` | string (max 255) | ❌ | Ville |
-| `address_country` | string (max 255) | ❌ | Pays |
+| Champ              | Type              | Requis | Description                          |
+| ------------------ | ----------------- | :----: | ------------------------------------ |
+| `external_id`      | integer \| null   |   ✅   | Votre identifiant interne (nullable) |
+| `email`            | email (max 255)   |   ✅   | Adresse email du client              |
+| `first_name`       | string (max 255)  |   ❌   | Prénom                               |
+| `surname`          | string (max 255)  |   ❌   | Nom de famille                       |
+| `phone`            | string (max 255)  |   ❌   | Téléphone                            |
+| `birth_date`       | date (YYYY-MM-DD) |   ❌   | Date de naissance                    |
+| `birth_locality`   | string (max 255)  |   ❌   | Lieu de naissance                    |
+| `birth_code`       | string (max 255)  |   ❌   | Code lieu de naissance               |
+| `address_street`   | string (max 255)  |   ❌   | Adresse (rue)                        |
+| `address_extended` | string (max 255)  |   ❌   | Complément d'adresse                 |
+| `address_code`     | string (max 255)  |   ❌   | Code postal                          |
+| `address_locality` | string (max 255)  |   ❌   | Ville                                |
+| `address_country`  | string (max 255)  |   ❌   | Pays                                 |
 
 ### Exemple
 

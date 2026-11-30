@@ -11,13 +11,13 @@ SDK PHP natif pour l'API SPORTYpay - Gestion des entités, clubs, clients, comma
 - [Configuration](#configuration)
 - [Usage rapide](#usage-rapide)
 - [Documentation complète](#documentation-complète)
-    - [Entities](#entities)
-    - [Shops (Clubs)](#shops-clubs)
-    - [Customers](#customers)
-    - [Orders](#orders)
-    - [Users](#users)
-    - [Statistics](#statistics)
-    - [Shop Stats](#shop-stats)
+  - [Entities](#entities)
+  - [Shops (Clubs)](#shops-clubs)
+  - [Customers](#customers)
+  - [Orders](#orders)
+  - [Users](#users)
+  - [Statistics](#statistics)
+  - [Shop Stats](#shop-stats)
 - [Gestion des erreurs](#gestion-des-erreurs)
 - [Import en masse](#import-en-masse)
 - [Support](#support)
@@ -59,11 +59,10 @@ composer require sportyneo/sdk
 
 > **Changement d'URL de l'API.** L'API SPORTYpay est désormais servie sur les domaines `sportypay.eu`. Les anciens domaines `sportyneo.com` restent actifs pendant la migration, mais toute nouvelle intégration doit utiliser les nouvelles URL. Les intégrations existantes doivent remplacer leur URL de base dès que possible : la date de fin des anciens domaines sera communiquée à l'avance.
 >
-> | Environnement | URL | Ancienne URL (dépréciée) |
-> |---------------|-----|--------------------------|
-> | Production | `https://api.sportypay.eu` | `https://api.sportyneo.com` |
-> | Sandbox | `https://api.sandbox.sportypay.eu` | `https://sandbox-api.sportyneo.com` |
-
+> | Environnement | URL                                | Ancienne URL (dépréciée)            |
+> | ------------- | ---------------------------------- | ----------------------------------- |
+> | Production    | `https://api.sportypay.eu`         | `https://api.sportyneo.com`         |
+> | Sandbox       | `https://api.sandbox.sportypay.eu` | `https://sandbox-api.sportyneo.com` |
 
 ```php
 use Sportyneo\SDK\SportyneoClient;
@@ -129,9 +128,10 @@ $entity = $client->entities->create([
 ```
 
 **Paramètres de création :**
-| Champ | Type | Requis | Description |
-|-------|------|--------|-------------|
-| `name` | string | ✅ | Nom de l'entité (max 255) |
+
+| Champ  | Type   | Requis | Description               |
+| ------ | ------ | ------ | ------------------------- |
+| `name` | string | ✅     | Nom de l'entité (max 255) |
 
 ---
 
@@ -165,18 +165,19 @@ $shop = $client->shops->create([
 ```
 
 **Paramètres de création :**
-| Champ | Type | Requis | Description |
-|-------|------|--------|-------------|
-| `entity_id` | integer | ✅ | ID de l'entité |
-| `external_id` | integer | ✅ | ID externe (unique) |
-| `title` | string | ❌ | Nom du club |
-| `phone` | string | ❌ | Téléphone |
-| `email` | string | ❌ | Email |
-| `website` | string | ❌ | Site web |
-| `category` | string | ❌ | Catégorie/Sport |
-| `street_name` | string | ❌ | Nom de rue |
-| `street_extended` | string | ❌ | Complément d'adresse |
-| `postal_code` | string | ❌ | Code postal |
+
+| Champ             | Type    | Requis | Description          |
+| ----------------- | ------- | ------ | -------------------- |
+| `entity_id`       | integer | ✅     | ID de l'entité       |
+| `external_id`     | integer | ✅     | ID externe (unique)  |
+| `title`           | string  | ❌     | Nom du club          |
+| `phone`           | string  | ❌     | Téléphone            |
+| `email`           | string  | ❌     | Email                |
+| `website`         | string  | ❌     | Site web             |
+| `category`        | string  | ❌     | Catégorie/Sport      |
+| `street_name`     | string  | ❌     | Nom de rue           |
+| `street_extended` | string  | ❌     | Complément d'adresse |
+| `postal_code`     | string  | ❌     | Code postal          |
 
 ---
 
@@ -211,18 +212,19 @@ $customer = $client->customers->create([
 ```
 
 **Paramètres de création :**
-| Champ | Type | Requis | Description |
-|-------|------|--------|-------------|
-| `external_id` | integer | 🔶 | ID externe (requis si mail absent) |
-| `mail` | string | 🔶 | Email (requis si external_id absent) |
-| `first_name` | string | ❌ | Prénom |
-| `surname` | string | ❌ | Nom |
-| `phone` | string | ❌ | Téléphone |
-| `birth_date` | date | ❌ | Date de naissance (YYYY-MM-DD) |
-| `address_street` | string | ❌ | Adresse |
-| `address_code` | string | ❌ | Code postal |
-| `address_locality` | string | ❌ | Ville |
-| `address_country` | string | ❌ | Pays |
+
+| Champ              | Type    | Requis | Description                          |
+| ------------------ | ------- | ------ | ------------------------------------ |
+| `external_id`      | integer | 🔶     | ID externe (requis si mail absent)   |
+| `mail`             | string  | 🔶     | Email (requis si external_id absent) |
+| `first_name`       | string  | ❌     | Prénom                               |
+| `surname`          | string  | ❌     | Nom                                  |
+| `phone`            | string  | ❌     | Téléphone                            |
+| `birth_date`       | date    | ❌     | Date de naissance (YYYY-MM-DD)       |
+| `address_street`   | string  | ❌     | Adresse                              |
+| `address_code`     | string  | ❌     | Code postal                          |
+| `address_locality` | string  | ❌     | Ville                                |
+| `address_country`  | string  | ❌     | Pays                                 |
 
 ---
 
@@ -370,12 +372,12 @@ try {
 
 ### Types d'exceptions
 
-| Exception | Code HTTP | Description |
-|-----------|-----------|-------------|
-| `AuthenticationException` | 401 | Erreur d'authentification |
-| `NotFoundException` | 404 | Ressource non trouvée |
-| `ValidationException` | 422 | Erreurs de validation |
-| `ApiException` | Autre | Erreur générique |
+| Exception                 | Code HTTP | Description               |
+| ------------------------- | --------- | ------------------------- |
+| `AuthenticationException` | 401       | Erreur d'authentification |
+| `NotFoundException`       | 404       | Ressource non trouvée     |
+| `ValidationException`     | 422       | Erreurs de validation     |
+| `ApiException`            | Autre     | Erreur générique          |
 
 ---
 
@@ -387,23 +389,23 @@ try {
 function importShops(SportyneoClient $client, array $shops): array
 {
     $results = ['created' => 0, 'skipped' => 0, 'failed' => 0];
-    
+
     foreach ($shops as $shopData) {
         try {
             // Vérifier si le club existe déjà
             $existing = $client->shops->findByExternalId($shopData['external_id']);
-            
+
             if ($existing) {
                 $results['skipped']++;
                 echo "Club {$shopData['external_id']} existe déjà\n";
                 continue;
             }
-            
+
             // Créer le club
             $client->shops->create($shopData);
             $results['created']++;
             echo "Club {$shopData['external_id']} créé\n";
-            
+
         } catch (ValidationException $e) {
             $results['failed']++;
             echo "Erreur validation : " . $e->getMessage() . "\n";
@@ -412,7 +414,7 @@ function importShops(SportyneoClient $client, array $shops): array
             echo "Erreur API : " . $e->getMessage() . "\n";
         }
     }
-    
+
     return $results;
 }
 
@@ -437,7 +439,7 @@ echo "Import terminé : " . json_encode($results) . "\n";
 function importCustomers(SportyneoClient $client, array $customers): array
 {
     $results = ['created' => 0, 'skipped' => 0, 'failed' => 0];
-    
+
     foreach ($customers as $customerData) {
         try {
             // Vérifier si le client existe
@@ -449,16 +451,16 @@ function importCustomers(SportyneoClient $client, array $customers): array
                     continue;
                 }
             }
-            
+
             // Créer le client
             $client->customers->create($customerData);
             $results['created']++;
-            
+
         } catch (ApiException $e) {
             $results['failed']++;
         }
     }
-    
+
     return $results;
 }
 ```
@@ -533,6 +535,7 @@ MIT License - Voir le fichier [LICENSE](LICENSE) pour plus de détails.
 ## 🔄 Changelog
 
 ### Version 1.0.0 (2024-01-20)
+
 - ✨ Version initiale du SDK
 - 🎯 Support complet de l'API v1
 - 📦 Import en masse

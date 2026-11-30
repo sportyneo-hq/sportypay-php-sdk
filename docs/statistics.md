@@ -10,10 +10,10 @@
 
 Résumé statistique pour votre entité.
 
-| Paramètre query | Type | Requis | Description |
-|-----------------|------|:------:|-------------|
-| `start_date` | date | ❌ | Date de début (défaut : 12 mois avant) |
-| `end_date` | date | ❌ | Date de fin (défaut : aujourd'hui) |
+| Paramètre query | Type | Requis | Description                            |
+| --------------- | ---- | :----: | -------------------------------------- |
+| `start_date`    | date |   ❌   | Date de début (défaut : 12 mois avant) |
+| `end_date`      | date |   ❌   | Date de fin (défaut : aujourd'hui)     |
 
 **Réponse (200 OK) :**
 
@@ -54,11 +54,11 @@ Récupère une statistique spécifique. Doit appartenir à votre entité.
 
 Volumes de paiement agrégés par type d'échéancier.
 
-| Paramètre query | Type | Requis | Description |
-|-----------------|------|:------:|-------------|
-| `sport` | string | ❌ | Filtrer par discipline sportive |
-| `start_date` | date | ❌ | Date de début |
-| `end_date` | date | ❌ | Date de fin |
+| Paramètre query | Type   | Requis | Description                     |
+| --------------- | ------ | :----: | ------------------------------- |
+| `sport`         | string |   ❌   | Filtrer par discipline sportive |
+| `start_date`    | date   |   ❌   | Date de début                   |
+| `end_date`      | date   |   ❌   | Date de fin                     |
 
 **Réponse (200 OK) :**
 
@@ -82,24 +82,24 @@ Volumes de paiement agrégés par type d'échéancier.
 
 Statistiques agrégées par shop.
 
-| Paramètre query | Type | Requis | Description |
-|-----------------|------|:------:|-------------|
-| `shop_id` | integer | ❌ | Filtrer par shop |
-| `start_date` | date | ❌ | Date de début |
-| `end_date` | date | ❌ | Date de fin |
+| Paramètre query | Type    | Requis | Description      |
+| --------------- | ------- | :----: | ---------------- |
+| `shop_id`       | integer |   ❌   | Filtrer par shop |
+| `start_date`    | date    |   ❌   | Date de début    |
+| `end_date`      | date    |   ❌   | Date de fin      |
 
 **Champs retournés par shop :**
 
-| Champ | Type | Description |
-|-------|------|-------------|
-| `shop_id` | integer | Identifiant du shop |
-| `sales_amount` | integer | Montant total des ventes (centimes) |
-| `sales_count` | integer | Nombre de ventes |
-| `cb1x_amount` / `cb1x_count` | integer | Paiements en 1 fois |
-| `cb4x_amount` / `cb4x_count` | integer | Paiements en 4 fois |
-| `cb10x_amount` / `cb10x_count` | integer | Paiements en 10 fois |
-| `cb12x_amount` / `cb12x_count` | integer | Paiements en 12 fois |
-| `insurance_amount` / `insurance_count` | integer | Assurances |
+| Champ                                  | Type    | Description                         |
+| -------------------------------------- | ------- | ----------------------------------- |
+| `shop_id`                              | integer | Identifiant du shop                 |
+| `sales_amount`                         | integer | Montant total des ventes (centimes) |
+| `sales_count`                          | integer | Nombre de ventes                    |
+| `cb1x_amount` / `cb1x_count`           | integer | Paiements en 1 fois                 |
+| `cb4x_amount` / `cb4x_count`           | integer | Paiements en 4 fois                 |
+| `cb10x_amount` / `cb10x_count`         | integer | Paiements en 10 fois                |
+| `cb12x_amount` / `cb12x_count`         | integer | Paiements en 12 fois                |
+| `insurance_amount` / `insurance_count` | integer | Assurances                          |
 
 > Mis en cache pendant **30 minutes**.
 
@@ -125,10 +125,10 @@ Statistiques journalières par shop (mêmes paramètres et champs, avec un champ
 
 Shops ayant eu au moins une commande sur la période. Le nombre de shops inactifs = `total_shops - count`.
 
-| Paramètre query | Type | Requis | Description |
-|-----------------|------|:------:|-------------|
-| `start_date` | date | ❌ | Date de début |
-| `end_date` | date | ❌ | Date de fin (défaut : aujourd'hui) |
+| Paramètre query | Type | Requis | Description                        |
+| --------------- | ---- | :----: | ---------------------------------- |
+| `start_date`    | date |   ❌   | Date de début                      |
+| `end_date`      | date |   ❌   | Date de fin (défaut : aujourd'hui) |
 
 **Réponse (200 OK) :**
 
@@ -136,9 +136,7 @@ Shops ayant eu au moins une commande sur la période. Le nombre de shops inactif
 {
   "success": true,
   "count": 42,
-  "data": [
-    { "id": 3, "title": "Club Olympique", "orders_count": 20 }
-  ]
+  "data": [{ "id": 3, "title": "Club Olympique", "orders_count": 20 }]
 }
 ```
 
@@ -146,17 +144,17 @@ Shops ayant eu au moins une commande sur la période. Le nombre de shops inactif
 
 Shops ayant eu des commandes sur la même période l'année N-1, mais **aucune** commande cette année.
 
-| Paramètre query | Type | Requis | Description |
-|-----------------|------|:------:|-------------|
-| `start_date` | date | ✅ | Début de la période N (YYYY-MM-DD) |
-| `end_date` | date | ✅ | Fin de la période N (YYYY-MM-DD) |
+| Paramètre query | Type | Requis | Description                        |
+| --------------- | ---- | :----: | ---------------------------------- |
+| `start_date`    | date |   ✅   | Début de la période N (YYYY-MM-DD) |
+| `end_date`      | date |   ✅   | Fin de la période N (YYYY-MM-DD)   |
 
 **Réponse (200 OK) :**
 
 ```json
 {
   "success": true,
-  "period_n":  { "start": "2024-01-01", "end": "2024-06-30" },
+  "period_n": { "start": "2024-01-01", "end": "2024-06-30" },
   "period_n1": { "start": "2023-01-01", "end": "2023-06-30" },
   "count": 3,
   "data": [{ "id": 5, "title": "Club Inactif" }]
@@ -171,11 +169,11 @@ Shops ayant eu des commandes sur la même période l'année N-1, mais **aucune**
 
 Répartition des shops par catégorie sportive.
 
-| Paramètre query | Type | Requis | Description |
-|-----------------|------|:------:|-------------|
-| `sport` | string | ❌ | Filtrer par sport |
-| `region` | string | ❌ | Filtrer par région |
-| `department` | string | ❌ | Filtrer par département |
+| Paramètre query | Type   | Requis | Description             |
+| --------------- | ------ | :----: | ----------------------- |
+| `sport`         | string |   ❌   | Filtrer par sport       |
+| `region`        | string |   ❌   | Filtrer par région      |
+| `department`    | string |   ❌   | Filtrer par département |
 
 **Réponse (200 OK) :**
 
@@ -211,10 +209,10 @@ Répartition géographique des shops (mêmes paramètres).
 
 Volumes de transactions par type de produit (Adhésions, Stages, Boutique, etc.).
 
-| Paramètre query | Type | Requis | Description |
-|-----------------|------|:------:|-------------|
-| `start_date` | date | ❌ | Date de début |
-| `end_date` | date | ❌ | Date de fin (défaut : aujourd'hui) |
+| Paramètre query | Type | Requis | Description                        |
+| --------------- | ---- | :----: | ---------------------------------- |
+| `start_date`    | date |   ❌   | Date de début                      |
+| `end_date`      | date |   ❌   | Date de fin (défaut : aujourd'hui) |
 
 **Réponse (200 OK) :**
 
@@ -223,7 +221,7 @@ Volumes de transactions par type de produit (Adhésions, Stages, Boutique, etc.)
   "success": true,
   "data": [
     { "type": "membership", "amount": 500000, "count": 40 },
-    { "type": "training",   "amount": 120000, "count": 8 }
+    { "type": "training", "amount": 120000, "count": 8 }
   ]
 }
 ```

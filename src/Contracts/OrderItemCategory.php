@@ -10,9 +10,10 @@ enum OrderItemCategory: int
     case BOUTIQUE = 4;
     case PLANNING = 5;
     case MERCHANDISING = 6;
+
     public function isDiscountable(): bool
     {
-        return match($this) {
+        return match ($this) {
             self::LICENSES, self::STAGES => true,
             default => false,
         };
@@ -20,7 +21,7 @@ enum OrderItemCategory: int
 
     public function label(): string
     {
-        return match($this) {
+        return match ($this) {
             self::LICENSES => 'Licences',
             self::STAGES => 'Stages',
             self::AUTRES => 'Autres',
@@ -32,7 +33,7 @@ enum OrderItemCategory: int
 
     public static function fromSlug(string $slug): self
     {
-        return match($slug) {
+        return match ($slug) {
             'licences' => self::LICENSES,
             'stages' => self::STAGES,
             'autres' => self::AUTRES,

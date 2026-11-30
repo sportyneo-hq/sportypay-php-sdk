@@ -16,7 +16,7 @@ enum OrderItemType: int
 
     public function slug(): string
     {
-        return match($this) {
+        return match ($this) {
             self::PRODUCT => 'product',
             self::INSURANCE => 'insurance',
             self::FEES => 'fees',
@@ -31,7 +31,7 @@ enum OrderItemType: int
 
     public static function fromSlug(string $slug): self
     {
-        return match($slug) {
+        return match ($slug) {
             'product' => self::PRODUCT,
             'insurance' => self::INSURANCE,
             'fees' => self::FEES,
@@ -47,7 +47,7 @@ enum OrderItemType: int
 
     public function label(): string
     {
-        return match($this) {
+        return match ($this) {
             self::PRODUCT => 'Produit',
             self::INSURANCE => 'Assurance',
             self::FEES => 'Frais',
@@ -62,7 +62,7 @@ enum OrderItemType: int
 
     public function icon(): string
     {
-        return match($this) {
+        return match ($this) {
             self::PRODUCT => '📦',
             self::INSURANCE => '🛡️',
             self::FEES => '💳',
@@ -77,13 +77,13 @@ enum OrderItemType: int
 
     public function isPositiveAmount(): bool
     {
-        return !in_array($this, [self::DISCOUNT, self::COUPON]);
+        return ! in_array($this, [self::DISCOUNT, self::COUPON]);
     }
 
     public static function options(): array
     {
         return array_map(
-            fn($case) => ['value' => $case->value, 'label' => $case->label()],
+            fn ($case) => ['value' => $case->value, 'label' => $case->label()],
             self::cases()
         );
     }

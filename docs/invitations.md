@@ -16,10 +16,10 @@ Envoie une invitation par email.
 $client->invitations->invite('nouveau@example.com', $shopId);
 ```
 
-| Champ | Type | Requis | Description |
-|-------|------|:------:|-------------|
-| `email` | email | ✅ | Adresse email du destinataire |
-| `shop_id` | integer | ✅ | Identifiant du club |
+| Champ     | Type    | Requis | Description                   |
+| --------- | ------- | :----: | ----------------------------- |
+| `email`   | email   |   ✅   | Adresse email du destinataire |
+| `shop_id` | integer |   ✅   | Identifiant du club           |
 
 **Réponse (201 Created) :**
 
@@ -42,21 +42,21 @@ $client->invitations->verify($token);
 
 ```json
 {
-    "email": "nouveau@example.com",
-    "entity_name": "Fédération Sportive",
-    "shop_name": "Club Olympique",
-    "inviter_name": "Jean Dupont",
-    "expires_at": "2024-06-11T10:00:00.000000Z"
+  "email": "nouveau@example.com",
+  "entity_name": "Fédération Sportive",
+  "shop_name": "Club Olympique",
+  "inviter_name": "Jean Dupont",
+  "expires_at": "2024-06-11T10:00:00.000000Z"
 }
 ```
 
 **Codes d'erreur :**
 
-| Code | `code` | Description |
-|:----:|--------|-------------|
-| 404 | — | Token introuvable |
-| 410 | `invitation_expired` | Invitation expirée |
-| 410 | `already_accepted` | Invitation déjà acceptée |
+| Code | `code`               | Description              |
+| :--: | -------------------- | ------------------------ |
+| 404  | —                    | Token introuvable        |
+| 410  | `invitation_expired` | Invitation expirée       |
+| 410  | `already_accepted`   | Invitation déjà acceptée |
 
 ---
 
@@ -71,9 +71,9 @@ Si l'utilisateur existe déjà (même email), son mot de passe est mis à jour. 
 $client->invitations->accept($token, 'motdepasse123');
 ```
 
-| Champ | Type | Requis | Description |
-|-------|------|:------:|-------------|
-| `password` | string | ✅ | Mot de passe choisi (min. 8 caractères) |
+| Champ      | Type   | Requis | Description                             |
+| ---------- | ------ | :----: | --------------------------------------- |
+| `password` | string |   ✅   | Mot de passe choisi (min. 8 caractères) |
 
 **Réponse (200 OK) :**
 

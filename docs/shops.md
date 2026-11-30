@@ -10,11 +10,11 @@ Un shop représente un club ou un point de vente rattaché à une entité.
 
 Liste les shops de votre entité.
 
-| Paramètre query | Type | Requis | Description |
-|-----------------|------|:------:|-------------|
-| `external_id` | integer | ❌ | Filtrer par identifiant externe |
-| `start_date` | date | ❌ | Début de période pour les statistiques agrégées (YYYY-MM-DD) |
-| `end_date` | date | ❌ | Fin de période pour les statistiques agrégées (YYYY-MM-DD) |
+| Paramètre query | Type    | Requis | Description                                                  |
+| --------------- | ------- | :----: | ------------------------------------------------------------ |
+| `external_id`   | integer |   ❌   | Filtrer par identifiant externe                              |
+| `start_date`    | date    |   ❌   | Début de période pour les statistiques agrégées (YYYY-MM-DD) |
+| `end_date`      | date    |   ❌   | Fin de période pour les statistiques agrégées (YYYY-MM-DD)   |
 
 **Réponse (200 OK) :**
 
@@ -57,18 +57,18 @@ Récupère un shop spécifique. Le shop doit appartenir à votre entité.
 
 Crée un nouveau shop rattaché à votre entité.
 
-| Champ | Type | Requis | Description |
-|-------|------|:------:|-------------|
-| `external_id` | integer | ✅ | Votre identifiant interne (unique) |
-| `title` | string (max 255) | ❌ | Nom du club |
-| `phone` | string (max 255) | ❌ | Numéro de téléphone |
-| `email` | email (max 255) | ❌ | Adresse email |
-| `website` | url (max 255) | ❌ | Site web |
-| `category` | string (max 255) | ❌ | Catégorie / discipline sportive |
-| `street_name` | string (max 255) | ❌ | Adresse (rue) |
-| `street_extended` | string (max 255) | ❌ | Complément d'adresse |
-| `postal_code` | string (max 255) | ❌ | Code postal |
-| `city` | string (max 255) | ❌ | Ville |
+| Champ             | Type             | Requis | Description                        |
+| ----------------- | ---------------- | :----: | ---------------------------------- |
+| `external_id`     | integer          |   ✅   | Votre identifiant interne (unique) |
+| `title`           | string (max 255) |   ❌   | Nom du club                        |
+| `phone`           | string (max 255) |   ❌   | Numéro de téléphone                |
+| `email`           | email (max 255)  |   ❌   | Adresse email                      |
+| `website`         | url (max 255)    |   ❌   | Site web                           |
+| `category`        | string (max 255) |   ❌   | Catégorie / discipline sportive    |
+| `street_name`     | string (max 255) |   ❌   | Adresse (rue)                      |
+| `street_extended` | string (max 255) |   ❌   | Complément d'adresse               |
+| `postal_code`     | string (max 255) |   ❌   | Code postal                        |
+| `city`            | string (max 255) |   ❌   | Ville                              |
 
 ### Exemple
 
@@ -120,14 +120,14 @@ Chaque shop peut être associé à un sub-account Ryft pour recevoir des viremen
 
 ```json
 {
-    "id": 3,
-    "psp_accounts": [
-        {
-            "psp": "ryft",
-            "account_id": "acct_xxxx",
-            "onboarding_status": "verified"
-        }
-    ]
+  "id": 3,
+  "psp_accounts": [
+    {
+      "psp": "ryft",
+      "account_id": "acct_xxxx",
+      "onboarding_status": "verified"
+    }
+  ]
 }
 ```
 

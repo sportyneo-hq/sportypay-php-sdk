@@ -10,10 +10,10 @@ Cette API REST permet de gérer les entités, clubs, clients, commandes, session
 
 > **Changement d'URL de l'API.** L'API SPORTYpay est désormais servie sur les domaines `sportypay.eu`. Les anciens domaines `sportyneo.com` restent actifs pendant la migration, mais toute nouvelle intégration doit utiliser les nouvelles URL. Les intégrations existantes doivent remplacer leur URL de base dès que possible : la date de fin des anciens domaines sera communiquée à l'avance.
 >
-> | Environnement | URL | Ancienne URL (dépréciée) |
-> |---------------|-----|--------------------------|
-> | Production | `https://api.sportypay.eu` | `https://api.sportyneo.com` |
-> | Sandbox | `https://api.sandbox.sportypay.eu` | `https://sandbox-api.sportyneo.com` |
+> | Environnement | URL                                | Ancienne URL (dépréciée)            |
+> | ------------- | ---------------------------------- | ----------------------------------- |
+> | Production    | `https://api.sportypay.eu`         | `https://api.sportyneo.com`         |
+> | Sandbox       | `https://api.sandbox.sportypay.eu` | `https://sandbox-api.sportyneo.com` |
 
 > Tous les montants sont exprimés en **centimes d'euros** (integer). Exemple : `15000` = 150,00 €.
 
@@ -21,21 +21,21 @@ Cette API REST permet de gérer les entités, clubs, clients, commandes, session
 
 ## Table des matières
 
-| Fichier | Description |
-|---------|-------------|
-| [basic-usage.md](basic-usage.md) | Authentification, en-têtes, pagination, erreurs |
-| [configuration.md](configuration.md) | Énumérations et endpoint de configuration |
-| [entities.md](entities.md) | Gestion des entités |
-| [shops.md](shops.md) | Gestion des shops (clubs) |
-| [psp.md](psp.md) | Onboarding PSP Ryft (KYB, documents, RIB) |
-| [customers.md](customers.md) | Gestion des clients |
-| [orders.md](orders.md) | Gestion des commandes |
-| [payments.md](payments.md) | Sessions de paiement |
-| [invitations.md](invitations.md) | Invitations utilisateurs |
-| [statistics.md](statistics.md) | Statistiques globales et par shop |
-| [cumulus.md](cumulus.md) | Virements hebdomadaires (cumulus) |
-| [sales-attests.md](sales-attests.md) | Attestations de ventes |
-| [users.md](users.md) | Gestion des utilisateurs |
+| Fichier                              | Description                                     |
+| ------------------------------------ | ----------------------------------------------- |
+| [basic-usage.md](basic-usage.md)     | Authentification, en-têtes, pagination, erreurs |
+| [configuration.md](configuration.md) | Énumérations et endpoint de configuration       |
+| [entities.md](entities.md)           | Gestion des entités                             |
+| [shops.md](shops.md)                 | Gestion des shops (clubs)                       |
+| [psp.md](psp.md)                     | Onboarding PSP Ryft (KYB, documents, RIB)       |
+| [customers.md](customers.md)         | Gestion des clients                             |
+| [orders.md](orders.md)               | Gestion des commandes                           |
+| [payments.md](payments.md)           | Sessions de paiement                            |
+| [invitations.md](invitations.md)     | Invitations utilisateurs                        |
+| [statistics.md](statistics.md)       | Statistiques globales et par shop               |
+| [cumulus.md](cumulus.md)             | Virements hebdomadaires (cumulus)               |
+| [sales-attests.md](sales-attests.md) | Attestations de ventes                          |
+| [users.md](users.md)                 | Gestion des utilisateurs                        |
 
 ---
 
@@ -57,9 +57,7 @@ Réponse :
 ```json
 {
   "token": "1|abc123def456...",
-  "entities": [
-    { "id": 1, "name": "Mon entité" }
-  ]
+  "entities": [{ "id": 1, "name": "Mon entité" }]
 }
 ```
 
@@ -93,13 +91,13 @@ curl -X DELETE https://api.sportypay.eu/api/v1/auth/token \
 
 ### Codes d'erreur d'authentification
 
-| Code | Erreur | Description |
-|------|--------|-------------|
-| `401` | `missing_authorization_header` | Header `Authorization` absent |
-| `401` | `missing_bearer_token` | Préfixe `Bearer` manquant |
-| `401` | `invalid_token` | Token inconnu ou utilisateur révoqué |
-| `401` | `token_expired` | Token expiré (re-appeler `POST /auth/token`) |
-| `401` | `invalid_entity_id` | Entité inconnue ou non rattachée au compte |
+| Code  | Erreur                         | Description                                  |
+| ----- | ------------------------------ | -------------------------------------------- |
+| `401` | `missing_authorization_header` | Header `Authorization` absent                |
+| `401` | `missing_bearer_token`         | Préfixe `Bearer` manquant                    |
+| `401` | `invalid_token`                | Token inconnu ou utilisateur révoqué         |
+| `401` | `token_expired`                | Token expiré (re-appeler `POST /auth/token`) |
+| `401` | `invalid_entity_id`            | Entité inconnue ou non rattachée au compte   |
 
 En cas d'échec, le serveur retourne :
 
@@ -130,13 +128,13 @@ $shops = $client->shops->list();
 
 ## En-têtes HTTP requis
 
-| Header | Obligatoire | Description | Exemple |
-|--------|:-----------:|-------------|---------|
-| `Authorization` | ✅ | Token Bearer | `Bearer 1|abc123...` |
-| `Sportyneo-Entity-Id` | ✅* | Identifiant numérique de votre entité | `1` |
-| `Content-Type` | ✅ (POST/PUT) | Type de contenu | `application/json` |
-| `Accept` | Recommandé | Format de réponse souhaité | `application/json` |
-| `Sportyneo-Cache` | ❌ | Contrôle du cache (`1` = activé, vide = désactivé) | `1` |
+| Header                |  Obligatoire  | Description                                        | Exemple            |
+| --------------------- | :-----------: | -------------------------------------------------- | ------------------ |
+| `Authorization`       |      ✅       | Token Bearer                                       | `Bearer 1          | abc123...` |
+| `Sportyneo-Entity-Id` |      ✅*      | Identifiant numérique de votre entité              | `1`                |
+| `Content-Type`        | ✅ (POST/PUT) | Type de contenu                                    | `application/json` |
+| `Accept`              |  Recommandé   | Format de réponse souhaité                         | `application/json` |
+| `Sportyneo-Cache`     |      ❌       | Contrôle du cache (`1` = activé, vide = désactivé) | `1`                |
 
 > *Si `Sportyneo-Entity-Id` est absent, l'API utilise la première entité rattachée au compte.
 
@@ -150,9 +148,9 @@ Les endpoints de liste utilisent la pagination Laravel.
 
 ### Paramètres
 
-| Paramètre | Description |
-|-----------|-------------|
-| `page` | Numéro de page (défaut : 1) |
+| Paramètre  | Description                                |
+| ---------- | ------------------------------------------ |
+| `page`     | Numéro de page (défaut : 1)                |
 | `per_page` | Éléments par page (défaut : 15, max : 100) |
 
 ### Structure de réponse paginée
@@ -181,15 +179,15 @@ Les endpoints de liste utilisent la pagination Laravel.
 
 ## Codes de réponse HTTP
 
-| Code | Signification | Description |
-|:----:|---------------|-------------|
-| `200` | OK | Requête traitée avec succès |
-| `201` | Created | Ressource créée avec succès |
-| `401` | Unauthorized | Token invalide, expiré ou absent |
-| `403` | Forbidden | Accès refusé (permissions insuffisantes) |
-| `404` | Not Found | Ressource introuvable ou accès non autorisé |
-| `422` | Unprocessable Entity | Erreurs de validation |
-| `429` | Too Many Requests | Trop de tentatives de connexion |
+| Code  | Signification        | Description                                 |
+| :---: | -------------------- | ------------------------------------------- |
+| `200` | OK                   | Requête traitée avec succès                 |
+| `201` | Created              | Ressource créée avec succès                 |
+| `401` | Unauthorized         | Token invalide, expiré ou absent            |
+| `403` | Forbidden            | Accès refusé (permissions insuffisantes)    |
+| `404` | Not Found            | Ressource introuvable ou accès non autorisé |
+| `422` | Unprocessable Entity | Erreurs de validation                       |
+| `429` | Too Many Requests    | Trop de tentatives de connexion             |
 
 ### Erreurs de validation (422)
 
@@ -215,4 +213,4 @@ Les endpoints de liste utilisent la pagination Laravel.
 
 ---
 
-*Documentation mise à jour le 2026-05-13*
+_Documentation mise à jour le 2026-05-13_

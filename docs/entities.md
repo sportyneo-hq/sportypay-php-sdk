@@ -37,12 +37,12 @@ Liste toutes les entités auxquelles vous avez accès (paginée).
 
 Configuration des passerelles de paiement de l'entité :
 
-| Clé | Description |
-|-----|-------------|
-| `workflow` | Passerelles activées (clé = PaymentMethod) et échéanciers disponibles (valeur = tableau d'Instalment) |
-| `instalment_fees` | Frais par échéancier |
-| `service_fees` | Frais de service |
-| `instalment_free` | Échéanciers sans frais |
+| Clé               | Description                                                                                           |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `workflow`        | Passerelles activées (clé = PaymentMethod) et échéanciers disponibles (valeur = tableau d'Instalment) |
+| `instalment_fees` | Frais par échéancier                                                                                  |
+| `service_fees`    | Frais de service                                                                                      |
+| `instalment_free` | Échéanciers sans frais                                                                                |
 
 ---
 
@@ -58,9 +58,9 @@ Récupère une entité spécifique.
 
 Crée une nouvelle entité.
 
-| Champ | Type | Requis | Description |
-|-------|------|:------:|-------------|
-| `name` | string (max 255) | ✅ | Nom de l'entité |
+| Champ  | Type             | Requis | Description     |
+| ------ | ---------------- | :----: | --------------- |
+| `name` | string (max 255) |   ✅   | Nom de l'entité |
 
 **Réponse (201 Created) :**
 

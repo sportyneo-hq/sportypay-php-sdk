@@ -10,9 +10,9 @@ Les attestations de ventes sont des documents récapitulatifs générés pour ch
 
 Génère l'attestation de ventes pour un shop à une date de transfert donnée.
 
-| Paramètre query | Type | Requis | Description |
-|-----------------|------|:------:|-------------|
-| `date` | date (YYYY-MM-DD) | ✅ | Date de transfert |
+| Paramètre query | Type              | Requis | Description       |
+| --------------- | ----------------- | :----: | ----------------- |
+| `date`          | date (YYYY-MM-DD) |   ✅   | Date de transfert |
 
 ### Exemple
 
@@ -29,9 +29,9 @@ curl -X GET "https://api.sportypay.eu/api/v1/sales-attests/shop/1/generate?date=
 
 Toutes les attestations d'un shop pour une année.
 
-| Paramètre query | Type | Requis | Description |
-|-----------------|------|:------:|-------------|
-| `year` | integer (2020–2100) | ✅ | Année |
+| Paramètre query | Type                | Requis | Description |
+| --------------- | ------------------- | :----: | ----------- |
+| `year`          | integer (2020–2100) |   ✅   | Année       |
 
 ### Exemple
 
@@ -75,15 +75,15 @@ curl -X GET "https://api.sportypay.eu/api/v1/sales-attests/shop/1/yearly?year=20
 
 ### Détail des montants
 
-| Champ | Description |
-|-------|-------------|
-| `gross_amount` | Montant brut total (centimes) |
-| `product_amount` | Montant produits club (centimes) |
-| `insurance_amount` | Assurances (centimes) |
-| `fees_amount` | Frais bancaires (centimes) |
-| `discounts_amount` | Coupons et remises (centimes) |
-| `donations_amount` | Donations (centimes) |
-| `net_club_amount` | Montant net versé au club (centimes) |
+| Champ              | Description                          |
+| ------------------ | ------------------------------------ |
+| `gross_amount`     | Montant brut total (centimes)        |
+| `product_amount`   | Montant produits club (centimes)     |
+| `insurance_amount` | Assurances (centimes)                |
+| `fees_amount`      | Frais bancaires (centimes)           |
+| `discounts_amount` | Coupons et remises (centimes)        |
+| `donations_amount` | Donations (centimes)                 |
+| `net_club_amount`  | Montant net versé au club (centimes) |
 
 ---
 

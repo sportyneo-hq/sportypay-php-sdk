@@ -17,8 +17,6 @@ abstract class BaseResource
 
     /**
      * BaseResource constructor.
-     *
-     * @param Client $client
      */
     public function __construct(Client $client)
     {
@@ -27,9 +25,6 @@ abstract class BaseResource
 
     /**
      * List all resources with pagination
-     *
-     * @param array $params
-     * @return array
      */
     public function all(array $params = []): array
     {
@@ -38,20 +33,14 @@ abstract class BaseResource
 
     /**
      * Get a specific resource by ID
-     *
-     * @param int $id
-     * @return array
      */
     public function get(int $id): array
     {
-        return $this->client->get($this->endpoint . '/' . $id);
+        return $this->client->get($this->endpoint.'/'.$id);
     }
 
     /**
      * Create a new resource
-     *
-     * @param array $data
-     * @return array
      */
     public function create(array $data): array
     {
@@ -60,24 +49,17 @@ abstract class BaseResource
 
     /**
      * Update an existing resource
-     *
-     * @param int $id
-     * @param array $data
-     * @return array
      */
     public function update(int $id, array $data): array
     {
-        return $this->client->put($this->endpoint . '/' . $id, $data);
+        return $this->client->put($this->endpoint.'/'.$id, $data);
     }
 
     /**
      * Delete a resource
-     *
-     * @param int $id
-     * @return array
      */
     public function delete(int $id): array
     {
-        return $this->client->delete($this->endpoint . '/' . $id);
+        return $this->client->delete($this->endpoint.'/'.$id);
     }
 }

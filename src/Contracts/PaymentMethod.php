@@ -125,8 +125,9 @@ enum PaymentMethod: int
 
     public static function getLogo($value, $format = 'svg'): string
     {
-        if(!in_array($format, ['svg', 'png', 'jpeg', 'jpg', 'webp', 'gif']))
+        if (! in_array($format, ['svg', 'png', 'jpeg', 'jpg', 'webp', 'gif'])) {
             $format = 'svg';
+        }
 
         return match ($value) {
             self::ALMA => 'alma.'.$format,

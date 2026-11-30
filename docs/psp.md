@@ -8,13 +8,13 @@ L'onboarding PSP permet à un shop de recevoir des virements via Ryft (le presta
 
 ## Statuts d'onboarding (PspOnboardingStatus)
 
-| Valeur | Description |
-|--------|-------------|
-| `pending` | Compte créé, onboarding pas encore commencé |
-| `action_required` | Documents ou informations manquants |
-| `verified` | Onboarding complet — le shop peut recevoir des virements |
-| `rejected` | Rejeté par Ryft |
-| `suspended` | Suspendu |
+| Valeur            | Description                                              |
+| ----------------- | -------------------------------------------------------- |
+| `pending`         | Compte créé, onboarding pas encore commencé              |
+| `action_required` | Documents ou informations manquants                      |
+| `verified`        | Onboarding complet — le shop peut recevoir des virements |
+| `rejected`        | Rejeté par Ryft                                          |
+| `suspended`       | Suspendu                                                 |
 
 Seul le statut `verified` permet l'encaissement réel.
 
@@ -49,51 +49,51 @@ $client->shops->createPsp($shopId, [
 
 #### Si `entity_type = Business`
 
-| Champ | Type | Requis | Description |
-|-------|------|:------:|-------------|
-| `business.name` | string | ✅ | Raison sociale |
-| `business.type` | string | ✅ | Type légal (ex: `Association`, `SAS`) |
-| `business.registration_number` | string | ✅ | SIRET / SIREN |
-| `business.registration_date` | date | ❌ | Date d'immatriculation (YYYY-MM-DD) |
-| `business.contact_email` | email | ✅ | Email de contact |
-| `business.phone_number` | string | ❌ | Téléphone |
-| `business.trading_name` | string | ❌ | Nom commercial |
-| `business.website_url` | url | ❌ | Site web |
-| `business.trading_countries` | string[] | ❌ | Pays d'activité (ISO-2, ex: `["FR"]`) |
-| `business.registered_address` | object | ✅ | Adresse légale (voir ci-dessous) |
-| `business.trading_address` | object | ❌ | Adresse commerciale (même structure) |
+| Champ                          | Type     | Requis | Description                           |
+| ------------------------------ | -------- | :----: | ------------------------------------- |
+| `business.name`                | string   |   ✅   | Raison sociale                        |
+| `business.type`                | string   |   ✅   | Type légal (ex: `Association`, `SAS`) |
+| `business.registration_number` | string   |   ✅   | SIRET / SIREN                         |
+| `business.registration_date`   | date     |   ❌   | Date d'immatriculation (YYYY-MM-DD)   |
+| `business.contact_email`       | email    |   ✅   | Email de contact                      |
+| `business.phone_number`        | string   |   ❌   | Téléphone                             |
+| `business.trading_name`        | string   |   ❌   | Nom commercial                        |
+| `business.website_url`         | url      |   ❌   | Site web                              |
+| `business.trading_countries`   | string[] |   ❌   | Pays d'activité (ISO-2, ex: `["FR"]`) |
+| `business.registered_address`  | object   |   ✅   | Adresse légale (voir ci-dessous)      |
+| `business.trading_address`     | object   |   ❌   | Adresse commerciale (même structure)  |
 
 #### Si `entity_type = Individual`
 
-| Champ | Type | Requis | Description |
-|-------|------|:------:|-------------|
-| `individual.first_name` | string | ✅ | Prénom |
-| `individual.last_name` | string | ✅ | Nom |
-| `individual.date_of_birth` | date | ✅ | Date de naissance (YYYY-MM-DD) |
-| `individual.address` | object | ✅ | Adresse personnelle (voir ci-dessous) |
-| `individual.email` | email | ❌ | Email |
-| `individual.gender` | string | ❌ | `Male`, `Female` ou `NotSpecified` |
-| `individual.nationalities` | string[] | ❌ | Nationalités (ISO-2) |
-| `individual.phone_number` | string | ❌ | Téléphone |
+| Champ                      | Type     | Requis | Description                           |
+| -------------------------- | -------- | :----: | ------------------------------------- |
+| `individual.first_name`    | string   |   ✅   | Prénom                                |
+| `individual.last_name`     | string   |   ✅   | Nom                                   |
+| `individual.date_of_birth` | date     |   ✅   | Date de naissance (YYYY-MM-DD)        |
+| `individual.address`       | object   |   ✅   | Adresse personnelle (voir ci-dessous) |
+| `individual.email`         | email    |   ❌   | Email                                 |
+| `individual.gender`        | string   |   ❌   | `Male`, `Female` ou `NotSpecified`    |
+| `individual.nationalities` | string[] |   ❌   | Nationalités (ISO-2)                  |
+| `individual.phone_number`  | string   |   ❌   | Téléphone                             |
 
 #### Structure d'adresse
 
-| Champ | Requis |
-|-------|:------:|
-| `line_one` | ✅ |
-| `city` | ✅ |
-| `country` | ✅ (ISO-2) |
-| `postal_code` | ✅ |
-| `line_two` | ❌ |
-| `region` | ❌ |
+| Champ         |   Requis   |
+| ------------- | :--------: |
+| `line_one`    |     ✅     |
+| `city`        |     ✅     |
+| `country`     | ✅ (ISO-2) |
+| `postal_code` |     ✅     |
+| `line_two`    |     ❌     |
+| `region`      |     ❌     |
 
 ### Réponse (201 Created)
 
 ```json
 {
-    "psp": "ryft",
-    "account_id": "acct_xxxxxxxxxxxx",
-    "onboarding_status": "pending"
+  "psp": "ryft",
+  "account_id": "acct_xxxxxxxxxxxx",
+  "onboarding_status": "pending"
 }
 ```
 
@@ -131,19 +131,19 @@ $result = $client->shops->uploadPspDocument(
 
 > Le corps doit être en `multipart/form-data`.
 
-| Champ | Type | Requis | Description |
-|-------|------|:------:|-------------|
-| `file` | file | ✅ | PDF, JPG, PNG — max 10 Mo |
-| `category` | string | ✅ | Catégorie Ryft (voir tableau ci-dessous) |
+| Champ      | Type   | Requis | Description                              |
+| ---------- | ------ | :----: | ---------------------------------------- |
+| `file`     | file   |   ✅   | PDF, JPG, PNG — max 10 Mo                |
+| `category` | string |   ✅   | Catégorie Ryft (voir tableau ci-dessous) |
 
 ### Catégories de documents Ryft
 
-| Catégorie | Description |
-|-----------|-------------|
-| `ProofOfIdentity` | Pièce d'identité (passeport, CNI) |
-| `ProofOfAddress` | Justificatif de domicile |
-| `IncorporationDocument` | Extrait Kbis ou statuts |
-| `BankStatement` | Relevé bancaire |
+| Catégorie               | Description                       |
+| ----------------------- | --------------------------------- |
+| `ProofOfIdentity`       | Pièce d'identité (passeport, CNI) |
+| `ProofOfAddress`        | Justificatif de domicile          |
+| `IncorporationDocument` | Extrait Kbis ou statuts           |
+| `BankStatement`         | Relevé bancaire                   |
 
 ---
 
@@ -171,14 +171,14 @@ $client->shops->updatePspAccount($shopId, [
 ]);
 ```
 
-| Champ | Type | Requis | Description |
-|-------|------|:------:|-------------|
-| `entity_type` | string | ✅ | `Business` ou `Individual` |
-| `documents` | array | ✅ | Liste des documents (min 1) |
-| `documents[].type` | string | ✅ | Type (ex: `Passport`, `DrivingLicence`) |
-| `documents[].category` | string | ✅ | Catégorie Ryft |
-| `documents[].front` | string | ✅ | `file_id` recto |
-| `documents[].back` | string | ❌ | `file_id` verso (recto-verso) |
+| Champ                  | Type   | Requis | Description                             |
+| ---------------------- | ------ | :----: | --------------------------------------- |
+| `entity_type`          | string |   ✅   | `Business` ou `Individual`              |
+| `documents`            | array  |   ✅   | Liste des documents (min 1)             |
+| `documents[].type`     | string |   ✅   | Type (ex: `Passport`, `DrivingLicence`) |
+| `documents[].category` | string |   ✅   | Catégorie Ryft                          |
+| `documents[].front`    | string |   ✅   | `file_id` recto                         |
+| `documents[].back`     | string |   ❌   | `file_id` verso (recto-verso)           |
 
 ---
 
@@ -194,13 +194,13 @@ Liste les persons du sub-account.
 
 Crée une person (représentant légal, bénéficiaire effectif).
 
-| Champ | Type | Requis | Description |
-|-------|------|:------:|-------------|
-| `first_name` | string | ✅ | Prénom |
-| `last_name` | string | ✅ | Nom |
-| `business_roles` | string[] | ❌ | Ex: `["Director"]`, `["UBO"]` |
-| `address` | object | ❌ | Adresse personnelle |
-| `documents` | array | ❌ | Documents d'identité (même structure que PATCH account) |
+| Champ            | Type     | Requis | Description                                             |
+| ---------------- | -------- | :----: | ------------------------------------------------------- |
+| `first_name`     | string   |   ✅   | Prénom                                                  |
+| `last_name`      | string   |   ✅   | Nom                                                     |
+| `business_roles` | string[] |   ❌   | Ex: `["Director"]`, `["UBO"]`                           |
+| `address`        | object   |   ❌   | Adresse personnelle                                     |
+| `documents`      | array    |   ❌   | Documents d'identité (même structure que PATCH account) |
 
 ### GET /v1/shops/{shop_id}/psp/persons/{personId}
 
@@ -220,19 +220,19 @@ L'IBAN est **extrait automatiquement** depuis le document RIB uploadé.
 
 > Le corps doit être en `multipart/form-data`.
 
-| Champ | Type | Requis | Description |
-|-------|------|:------:|-------------|
-| `file` | file | ✅ | RIB (PDF, JPG, PNG — max 10 Mo) |
-| `currency` | string | ✅ | Devise ISO-4217 (ex: `EUR`) |
-| `country` | string | ✅ | Pays du compte bancaire (ISO-2, ex: `FR`) |
-| `address` | object | ✅ | Adresse du titulaire (même structure qu'une adresse) |
-| `display_name` | string | ❌ | Libellé (ex: `Compte Principal`) |
+| Champ          | Type   | Requis | Description                                          |
+| -------------- | ------ | :----: | ---------------------------------------------------- |
+| `file`         | file   |   ✅   | RIB (PDF, JPG, PNG — max 10 Mo)                      |
+| `currency`     | string |   ✅   | Devise ISO-4217 (ex: `EUR`)                          |
+| `country`      | string |   ✅   | Pays du compte bancaire (ISO-2, ex: `FR`)            |
+| `address`      | object |   ✅   | Adresse du titulaire (même structure qu'une adresse) |
+| `display_name` | string |   ❌   | Libellé (ex: `Compte Principal`)                     |
 
 ### Réponse (201 Created)
 
 ```json
 {
-    "payout_method_id": "pm_xxxxxxxxxxxx"
+  "payout_method_id": "pm_xxxxxxxxxxxx"
 }
 ```
 

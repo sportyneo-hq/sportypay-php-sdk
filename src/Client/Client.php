@@ -4,23 +4,25 @@ namespace Sportyneo\SDK\Client;
 
 use Sportyneo\SDK\Exceptions\ApiException;
 use Sportyneo\SDK\Exceptions\AuthenticationException;
-use Sportyneo\SDK\Exceptions\ValidationException;
 use Sportyneo\SDK\Exceptions\NotFoundException;
+use Sportyneo\SDK\Exceptions\ValidationException;
+use Sportyneo\SDK\Resources\CustomerResource;
 use Sportyneo\SDK\Resources\EntityResource;
 use Sportyneo\SDK\Resources\InvitationResource;
+use Sportyneo\SDK\Resources\OrderResource;
 use Sportyneo\SDK\Resources\PaymentResource;
 use Sportyneo\SDK\Resources\ShopResource;
-use Sportyneo\SDK\Resources\CustomerResource;
-use Sportyneo\SDK\Resources\OrderResource;
-use Sportyneo\SDK\Resources\UserResource;
-use Sportyneo\SDK\Resources\StatisticResource;
 use Sportyneo\SDK\Resources\ShopStatResource;
+use Sportyneo\SDK\Resources\StatisticResource;
+use Sportyneo\SDK\Resources\UserResource;
 
 /**
  * SPORTYpay API SDK Client
  *
  * @version 1.0.0
+ *
  * @author Sportyneo
+ *
  * @link https://api.sportypay.eu/
  */
 class Client
@@ -77,19 +79,20 @@ class Client
     public $invitations;
 
     /**
-     * @param string $email    User email for authentication
-     * @param string $password User password for authentication
-     * @param int    $entityId Entity ID
-     * @param string $baseUrl  Base URL of the API
+     * @param  string  $email  User email for authentication
+     * @param  string  $password  User password for authentication
+     * @param  int  $entityId  Entity ID
+     * @param  string  $baseUrl  Base URL of the API
+     *
      * @throws AuthenticationException
      * @throws ApiException
      */
     public function __construct(string $email, string $password, int $entityId, string $baseUrl = 'https://api.sportypay.eu')
     {
-        $this->email    = $email;
+        $this->email = $email;
         $this->password = $password;
         $this->entityId = $entityId;
-        $this->baseUrl  = rtrim($baseUrl, '/');
+        $this->baseUrl = rtrim($baseUrl, '/');
 
         $this->authenticate();
         $this->initializeResources();
@@ -103,15 +106,15 @@ class Client
      */
     private function authenticate(): void
     {
-        $url = $this->baseUrl . '/api/v1/auth/token';
+        $url = $this->baseUrl.'/api/v1/auth/token';
 
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT        => $this->timeout,
-            CURLOPT_CUSTOMREQUEST  => 'POST',
-            CURLOPT_POSTFIELDS     => json_encode([
-                'email'    => $this->email,
+            CURLOPT_TIMEOUT => $this->timeout,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => json_encode([
+                'email' => $this->email,
                 'password' => $this->password,
             ]),
             CURLOPT_HTTPHEADER => [
@@ -124,18 +127,18 @@ class Client
             curl_setopt($ch, CURLOPT_VERBOSE, true);
         }
 
-        $body   = curl_exec($ch);
+        $body = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        $error  = curl_error($ch);
+        $error = curl_error($ch);
         curl_close($ch);
 
         if ($error) {
-            throw new ApiException('cURL Error: ' . $error);
+            throw new ApiException('cURL Error: '.$error);
         }
 
         if ($status !== 200) {
             $data = json_decode($body, true);
-            $msg  = $data['message'] ?? $data['error'] ?? 'Authentication failed';
+            $msg = $data['message'] ?? $data['error'] ?? 'Authentication failed';
             throw new AuthenticationException($msg, $status);
         }
 
@@ -157,8 +160,8 @@ class Client
         $this->headers = [
             'Accept: application/json',
             'Content-Type: application/json',
-            'Authorization: Bearer ' . $this->token,
-            'Sportyneo-Entity-Id: ' . $this->entityId,
+            'Authorization: Bearer '.$this->token,
+            'Sportyneo-Entity-Id: '.$this->entityId,
         ];
     }
 
@@ -167,14 +170,14 @@ class Client
      */
     private function initializeResources(): void
     {
-        $this->entities   = new EntityResource($this);
-        $this->shops      = new ShopResource($this);
-        $this->customers  = new CustomerResource($this);
-        $this->orders     = new OrderResource($this);
-        $this->users      = new UserResource($this);
+        $this->entities = new EntityResource($this);
+        $this->shops = new ShopResource($this);
+        $this->customers = new CustomerResource($this);
+        $this->orders = new OrderResource($this);
+        $this->users = new UserResource($this);
         $this->statistics = new StatisticResource($this);
-        $this->shopStats  = new ShopStatResource($this);
-        $this->payments   = new PaymentResource($this);
+        $this->shopStats = new ShopStatResource($this);
+        $this->payments = new PaymentResource($this);
         $this->invitations = new InvitationResource($this);
     }
 
@@ -184,6 +187,7 @@ class Client
     public function setTimeout(int $timeout): self
     {
         $this->timeout = $timeout;
+
         return $this;
     }
 
@@ -193,6 +197,7 @@ class Client
     public function setDebug(bool $debug): self
     {
         $this->debug = $debug;
+
         return $this;
     }
 
@@ -203,9 +208,9 @@ class Client
      */
     public function get(string $endpoint, array $params = []): array
     {
-        $url = $this->baseUrl . '/api/v1' . $endpoint;
-        if (!empty($params)) {
-            $url .= '?' . http_build_query($params);
+        $url = $this->baseUrl.'/api/v1'.$endpoint;
+        if (! empty($params)) {
+            $url .= '?'.http_build_query($params);
         }
 
         return $this->request('GET', $url);
@@ -218,7 +223,7 @@ class Client
      */
     public function post(string $endpoint, array $data = []): array
     {
-        return $this->request('POST', $this->baseUrl . '/api/v1' . $endpoint, $data);
+        return $this->request('POST', $this->baseUrl.'/api/v1'.$endpoint, $data);
     }
 
     /**
@@ -228,7 +233,7 @@ class Client
      */
     public function put(string $endpoint, array $data = []): array
     {
-        return $this->request('PUT', $this->baseUrl . '/api/v1' . $endpoint, $data);
+        return $this->request('PUT', $this->baseUrl.'/api/v1'.$endpoint, $data);
     }
 
     /**
@@ -238,7 +243,7 @@ class Client
      */
     public function patch(string $endpoint, array $data = []): array
     {
-        return $this->request('PATCH', $this->baseUrl . '/api/v1' . $endpoint, $data);
+        return $this->request('PATCH', $this->baseUrl.'/api/v1'.$endpoint, $data);
     }
 
     /**
@@ -248,7 +253,7 @@ class Client
      */
     public function delete(string $endpoint): array
     {
-        return $this->request('DELETE', $this->baseUrl . '/api/v1' . $endpoint);
+        return $this->request('DELETE', $this->baseUrl.'/api/v1'.$endpoint);
     }
 
     /**
@@ -258,7 +263,7 @@ class Client
      */
     public function postFile(string $endpoint, string $filePath, array $fields = []): array
     {
-        $url = $this->baseUrl . '/api/v1' . $endpoint;
+        $url = $this->baseUrl.'/api/v1'.$endpoint;
 
         $result = $this->executeFileRequest($url, $filePath, $fields);
 
@@ -294,6 +299,7 @@ class Client
      * Run a single cURL request and return raw status + body.
      *
      * @return array{status: int, body: string}
+     *
      * @throws ApiException
      */
     private function executeRequest(string $method, string $url, ?array $data): array
@@ -314,13 +320,13 @@ class Client
             curl_setopt($ch, CURLOPT_VERBOSE, true);
         }
 
-        $body   = curl_exec($ch);
+        $body = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        $error  = curl_error($ch);
+        $error = curl_error($ch);
         curl_close($ch);
 
         if ($error) {
-            throw new ApiException('cURL Error: ' . $error);
+            throw new ApiException('cURL Error: '.$error);
         }
 
         return ['status' => $status, 'body' => $body];
@@ -328,18 +334,19 @@ class Client
 
     /**
      * @return array{status: int, body: string}
+     *
      * @throws ApiException
      */
     private function executeFileRequest(string $url, string $filePath, array $fields): array
     {
         $ch = curl_init();
 
-        $postFields         = $fields;
+        $postFields = $fields;
         $postFields['file'] = new \CURLFile($filePath);
 
         $headers = array_values(array_filter(
             $this->headers,
-            fn ($h) => !str_starts_with($h, 'Content-Type')
+            fn ($h) => ! str_starts_with($h, 'Content-Type')
         ));
 
         curl_setopt($ch, CURLOPT_URL, $url);
@@ -353,13 +360,13 @@ class Client
             curl_setopt($ch, CURLOPT_VERBOSE, true);
         }
 
-        $body   = curl_exec($ch);
+        $body = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        $error  = curl_error($ch);
+        $error = curl_error($ch);
         curl_close($ch);
 
         if ($error) {
-            throw new ApiException('cURL Error: ' . $error);
+            throw new ApiException('cURL Error: '.$error);
         }
 
         return ['status' => $status, 'body' => $body];

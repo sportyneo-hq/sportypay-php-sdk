@@ -21,9 +21,7 @@ Liste les utilisateurs (paginée).
       "id": 1,
       "name": "Admin User",
       "email": "admin@example.com",
-      "entities": [
-        { "id": 1, "name": "Fédération Exemple" }
-      ],
+      "entities": [{ "id": 1, "name": "Fédération Exemple" }],
       "created_at": "2026-01-05T08:00:00.000000Z",
       "updated_at": "2026-01-05T08:00:00.000000Z"
     }
@@ -49,12 +47,12 @@ Crée un nouvel utilisateur.
 
 > Nécessite la permission `canCreateUser`.
 
-| Champ | Type | Requis | Description |
-|-------|------|:------:|-------------|
-| `name` | string (max 255) | ✅ | Nom de l'utilisateur |
-| `email` | email (unique) | ✅ | Adresse email (sert d'identifiant) |
-| `password` | string (min 8) | ✅ | Mot de passe |
-| `entity_id` | integer | ❌ | Entité à laquelle rattacher l'utilisateur |
+| Champ       | Type             | Requis | Description                               |
+| ----------- | ---------------- | :----: | ----------------------------------------- |
+| `name`      | string (max 255) |   ✅   | Nom de l'utilisateur                      |
+| `email`     | email (unique)   |   ✅   | Adresse email (sert d'identifiant)        |
+| `password`  | string (min 8)   |   ✅   | Mot de passe                              |
+| `entity_id` | integer          |   ❌   | Entité à laquelle rattacher l'utilisateur |
 
 ### Exemple
 
@@ -78,9 +76,7 @@ curl -X POST https://api.sportypay.eu/api/v1/users \
   "id": 2,
   "name": "John Doe",
   "email": "john.doe@example.com",
-  "entities": [
-    { "id": 1, "name": "Fédération Exemple" }
-  ],
+  "entities": [{ "id": 1, "name": "Fédération Exemple" }],
   "created_at": "2026-01-20T17:00:00.000000Z",
   "updated_at": "2026-01-20T17:00:00.000000Z"
 }
