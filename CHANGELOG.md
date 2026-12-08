@@ -15,4 +15,5 @@ The SDK is now `sportypay/php-sdk`, from `github.com/sportyneo-hq/sportypay-php-
 ### Changes
 
 - Requests send `User-Agent: sportypay-php-sdk/<version> PHP/<php version>`.
+- The SDK is published under the MIT license (`LICENSE`), as the README already stated.
 - The default `baseUrl` of `Client` is now `https://api.sportypay.eu`. The former `https://api.sportyneo.com` keeps working during the migration; pass it explicitly as `baseUrl` to keep using it.

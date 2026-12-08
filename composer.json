@@ -2,6 +2,7 @@
   "name": "sportypay/php-sdk",
   "description": "SDK PHP SPORTYpay",
   "homepage": "https://github.com/sportyneo-hq/sportypay-php-sdk",
+  "license": "MIT",
   "autoload": {
     "psr-4": {
       "Sportypay\\SDK\\": "src/"
