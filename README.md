@@ -33,11 +33,14 @@ SDK PHP natif pour l'API SPORTYpay - Gestion des entités, clubs, clients, comma
 
 ### Installation via Composer
 
+Le SDK n'est pas encore publié sur Packagist : déclarez d'abord son dépôt GitHub, puis installez-le.
+
 ```bash
-composer require sportypay/php-sdk:^1.0
+composer config repositories.sportypay-php-sdk vcs https://github.com/sportyneo-hq/sportypay-php-sdk
+composer require sportypay/php-sdk:dev-master
 ```
 
-Le SDK suit le [versionnage sémantique](https://semver.org/lang/fr/) : les versions `1.x` restent compatibles entre elles. Les changements de chaque version sont listés dans le [CHANGELOG](CHANGELOG.md).
+Les changements sont listés dans le [CHANGELOG](CHANGELOG.md).
 
 > **Vous utilisiez `sportyneo/php-sdk` ?** Ce paquet, et son dépôt `github.com/sportyneo/sportyneo-php-client`, ne reçoit plus de mises à jour. Remplacez-le par `sportypay/php-sdk` et l'espace de noms `Sportyneo\SDK` par `Sportypay\SDK` dans votre code.
 

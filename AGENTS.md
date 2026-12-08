@@ -15,7 +15,4 @@ Endpoint notes live in `docs/` (`orders.md`, `shops.md`, `payments.md`, `sales-a
 
 ## Publishing
 
-`.github/workflows/github-mirror.yml` pushes this folder to `github.com/sportyneo-hq/sportypay-php-sdk` (`master`) when `main` changes. The SDK has its own semantic versions, independent of the monorepo's release tags:
-
-1. Under a new heading in `CHANGELOG.md`, list the changes since the last version. A breaking change bumps the major version.
-2. Once that change is on `main`, tag the `main` commit `sdk-sportypay-php/vX.Y.Z` and push the tag. The workflow pushes it to the SDK repository as `vX.Y.Z`.
+`.github/workflows/github-mirror.yml` pushes this folder to `github.com/sportyneo-hq/sportypay-php-sdk` (`master`) when `main` changes. The monorepo's release tags are not pushed there: the SDK has no versions yet, and a date tag would rank above any future semantic version in Composer. List changes under "Unreleased" in `CHANGELOG.md`.

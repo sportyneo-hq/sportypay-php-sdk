@@ -1,10 +1,10 @@
 # Changelog
 
-All notable changes to `sportypay/php-sdk`. Versions follow [Semantic Versioning](https://semver.org/).
+All notable changes to `sportypay/php-sdk`.
 
-## 1.0.0 (unreleased)
+## Unreleased
 
-First release as `sportypay/php-sdk`, from `github.com/sportyneo-hq/sportypay-php-sdk`. It replaces `sportyneo/php-sdk` from `github.com/sportyneo/sportyneo-php-client`, which receives no more updates.
+The SDK is now `sportypay/php-sdk`, from `github.com/sportyneo-hq/sportypay-php-sdk`. It replaces `sportyneo/php-sdk` from `github.com/sportyneo/sportyneo-php-client`, which receives no more updates.
 
 ### Breaking changes
 
