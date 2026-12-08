@@ -1,6 +1,6 @@
 <?php
 
-namespace Sportyneo\SDK\Resources;
+namespace Sportypay\SDK\Resources;
 
 /**
  * Shop Stat Resource

@@ -1,8 +1,8 @@
 <?php
 
-namespace Sportyneo\SDK\Resources;
+namespace Sportypay\SDK\Resources;
 
-use Sportyneo\SDK\Client\Client;
+use Sportypay\SDK\Client\Client;
 
 /**
  * Base Resource class

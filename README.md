@@ -2,7 +2,7 @@
 
 SDK PHP natif pour l'API SPORTYpay - Gestion des entités, clubs, clients, commandes et statistiques.
 
-[![PHP Version](https://img.shields.io/badge/php-%3E%3D7.4-blue)](https://www.php.net/)
+[![PHP Version](https://img.shields.io/badge/php-%3E%3D8.2-blue)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ## 📋 Table des matières
@@ -28,28 +28,18 @@ SDK PHP natif pour l'API SPORTYpay - Gestion des entités, clubs, clients, comma
 
 ### Prérequis
 
-- PHP >= 7.4
-- Extension cURL activée
-- Extension JSON activée
+- PHP 8.2 ou supérieur
+- Extensions `curl` et `json`
 
-### Installation manuelle
-
-1. Téléchargez tous les fichiers du SDK
-2. Placez-les dans votre projet PHP
-3. Incluez les fichiers dans votre code :
-
-```php
-require_once 'path/to/SportyneoClient.php';
-require_once 'path/to/Exceptions.php';
-require_once 'path/to/BaseResource.php';
-require_once 'path/to/Resources.php';
-```
-
-### Installation via Composer (recommandé)
+### Installation via Composer
 
 ```bash
-composer require sportyneo/sdk
+composer require sportypay/php-sdk:^1.0
 ```
+
+Le SDK suit le [versionnage sémantique](https://semver.org/lang/fr/) : les versions `1.x` restent compatibles entre elles. Les changements de chaque version sont listés dans le [CHANGELOG](CHANGELOG.md).
+
+> **Vous utilisiez `sportyneo/php-sdk` ?** Ce paquet, et son dépôt `github.com/sportyneo/sportyneo-php-client`, ne reçoit plus de mises à jour. Remplacez-le par `sportypay/php-sdk` et l'espace de noms `Sportyneo\SDK` par `Sportypay\SDK` dans votre code.
 
 ---
 
@@ -65,9 +55,9 @@ composer require sportyneo/sdk
 > | Sandbox       | `https://api.sandbox.sportypay.eu` | `https://sandbox-api.sportyneo.com` |
 
 ```php
-use Sportyneo\SDK\SportyneoClient;
+use Sportypay\SDK\Client\Client;
 
-$client = new SportyneoClient(
+$client = new Client(
     email: 'your-email@example.com',
     password: 'your-password',
     entityId: 123,
@@ -348,10 +338,10 @@ $paginated = $client->shopStats->summaryLivePaginated(
 Le SDK propose plusieurs exceptions pour gérer les erreurs :
 
 ```php
-use Sportyneo\SDK\Exceptions\ApiException;
-use Sportyneo\SDK\Exceptions\AuthenticationException;
-use Sportyneo\SDK\Exceptions\ValidationException;
-use Sportyneo\SDK\Exceptions\NotFoundException;
+use Sportypay\SDK\Exceptions\ApiException;
+use Sportypay\SDK\Exceptions\AuthenticationException;
+use Sportypay\SDK\Exceptions\ValidationException;
+use Sportypay\SDK\Exceptions\NotFoundException;
 
 try {
     $shop = $client->shops->get(999);
@@ -386,7 +376,7 @@ try {
 ### Exemple : Import de clubs
 
 ```php
-function importShops(SportyneoClient $client, array $shops): array
+function importShops(Client $client, array $shops): array
 {
     $results = ['created' => 0, 'skipped' => 0, 'failed' => 0];
 
@@ -436,7 +426,7 @@ echo "Import terminé : " . json_encode($results) . "\n";
 ### Exemple : Import de clients
 
 ```php
-function importCustomers(SportyneoClient $client, array $customers): array
+function importCustomers(Client $client, array $customers): array
 {
     $results = ['created' => 0, 'skipped' => 0, 'failed' => 0];
 
@@ -512,15 +502,9 @@ do {
 
 ---
 
-## 📖 Exemples complets
-
-Consultez le fichier `examples.php` pour des exemples détaillés d'utilisation de toutes les fonctionnalités.
-
----
-
 ## 🆘 Support
 
-- **Documentation API :** [API_DOCUMENTATION.md](API_DOCUMENTATION.md)
+- **Documentation API :** [docs/basic-usage.md](docs/basic-usage.md), puis un fichier par ressource dans [docs/](docs/)
 - **Issues :** Créez une issue sur le repository
 - **Email :** support@sportyneo.com
 
@@ -534,13 +518,7 @@ MIT License - Voir le fichier [LICENSE](LICENSE) pour plus de détails.
 
 ## 🔄 Changelog
 
-### Version 1.0.0 (2024-01-20)
-
-- ✨ Version initiale du SDK
-- 🎯 Support complet de l'API v1
-- 📦 Import en masse
-- 🚨 Gestion des erreurs
-- 📚 Documentation complète
+Voir [CHANGELOG.md](CHANGELOG.md).
 
 ---
 

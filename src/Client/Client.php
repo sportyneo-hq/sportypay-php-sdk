@@ -1,32 +1,34 @@
 <?php
 
-namespace Sportyneo\SDK\Client;
+namespace Sportypay\SDK\Client;
 
-use Sportyneo\SDK\Exceptions\ApiException;
-use Sportyneo\SDK\Exceptions\AuthenticationException;
-use Sportyneo\SDK\Exceptions\NotFoundException;
-use Sportyneo\SDK\Exceptions\ValidationException;
-use Sportyneo\SDK\Resources\CustomerResource;
-use Sportyneo\SDK\Resources\EntityResource;
-use Sportyneo\SDK\Resources\InvitationResource;
-use Sportyneo\SDK\Resources\OrderResource;
-use Sportyneo\SDK\Resources\PaymentResource;
-use Sportyneo\SDK\Resources\ShopResource;
-use Sportyneo\SDK\Resources\ShopStatResource;
-use Sportyneo\SDK\Resources\StatisticResource;
-use Sportyneo\SDK\Resources\UserResource;
+use Composer\InstalledVersions;
+use Sportypay\SDK\Exceptions\ApiException;
+use Sportypay\SDK\Exceptions\AuthenticationException;
+use Sportypay\SDK\Exceptions\NotFoundException;
+use Sportypay\SDK\Exceptions\ValidationException;
+use Sportypay\SDK\Resources\CustomerResource;
+use Sportypay\SDK\Resources\EntityResource;
+use Sportypay\SDK\Resources\InvitationResource;
+use Sportypay\SDK\Resources\OrderResource;
+use Sportypay\SDK\Resources\PaymentResource;
+use Sportypay\SDK\Resources\ShopResource;
+use Sportypay\SDK\Resources\ShopStatResource;
+use Sportypay\SDK\Resources\StatisticResource;
+use Sportypay\SDK\Resources\UserResource;
 
 /**
  * SPORTYpay API SDK Client
  *
- * @version 1.0.0
- *
- * @author Sportyneo
+ * @author SPORTYpay
  *
  * @link https://api.sportypay.eu/
  */
 class Client
 {
+    /** Composer package name, used to report the installed version in the User-Agent. */
+    private const PACKAGE = 'sportypay/php-sdk';
+
     /** @var string */
     private $baseUrl;
 
@@ -120,6 +122,7 @@ class Client
             CURLOPT_HTTPHEADER => [
                 'Accept: application/json',
                 'Content-Type: application/json',
+                self::userAgentHeader(),
             ],
         ]);
 
@@ -162,7 +165,23 @@ class Client
             'Content-Type: application/json',
             'Authorization: Bearer '.$this->token,
             'Sportyneo-Entity-Id: '.$this->entityId,
+            self::userAgentHeader(),
         ];
+    }
+
+    /**
+     * Name the SDK and its installed version, so the API can tell which
+     * integrations use it and which version they run.
+     */
+    private static function userAgentHeader(): string
+    {
+        $version = 'unknown';
+        if (class_exists(InstalledVersions::class)
+            && InstalledVersions::isInstalled(self::PACKAGE)) {
+            $version = InstalledVersions::getPrettyVersion(self::PACKAGE) ?? 'unknown';
+        }
+
+        return 'User-Agent: sportypay-php-sdk/'.$version.' PHP/'.PHP_VERSION;
     }
 
     /**

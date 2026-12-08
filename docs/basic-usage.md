@@ -111,7 +111,7 @@ WWW-Authenticate: Bearer realm="API"
 L'authentification est gérée **automatiquement** par le SDK. Le constructeur appelle `POST /auth/token` et renouvelle le token si nécessaire :
 
 ```php
-use Sportyneo\SDK\Client\Client;
+use Sportypay\SDK\Client\Client;
 
 $client = new Client(
     email: 'partenaire@exemple.com',

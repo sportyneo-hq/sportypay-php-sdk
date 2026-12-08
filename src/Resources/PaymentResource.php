@@ -1,10 +1,10 @@
 <?php
 
-namespace Sportyneo\SDK\Resources;
+namespace Sportypay\SDK\Resources;
 
-use Sportyneo\SDK\Contracts\OrderItemCategory;
-use Sportyneo\SDK\Contracts\OrderItemType;
-use Sportyneo\SDK\Exceptions\ValidationException;
+use Sportypay\SDK\Contracts\OrderItemCategory;
+use Sportypay\SDK\Contracts\OrderItemType;
+use Sportypay\SDK\Exceptions\ValidationException;
 
 class PaymentResource extends BaseResource
 {

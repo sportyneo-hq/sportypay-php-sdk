@@ -1,12 +1,15 @@
 {
-  "name": "sportyneo/php-sdk",
+  "name": "sportypay/php-sdk",
   "description": "SDK PHP SPORTYpay",
+  "homepage": "https://github.com/sportyneo-hq/sportypay-php-sdk",
   "autoload": {
     "psr-4": {
-      "Sportyneo\\SDK\\": "src/"
+      "Sportypay\\SDK\\": "src/"
     }
   },
   "require": {
-    "php": "^8.2"
+    "php": "^8.2",
+    "ext-curl": "*",
+    "ext-json": "*"
   }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace Sportyneo\SDK\Contracts;
+namespace Sportypay\SDK\Contracts;
 
 enum OrderItemCategory: int
 {

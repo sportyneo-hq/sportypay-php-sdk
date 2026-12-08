@@ -1,6 +1,6 @@
 <?php
 
-namespace Sportyneo\SDK\Contracts;
+namespace Sportypay\SDK\Contracts;
 
 /**
  * Catalogue des institutions de remise supportées par la plateforme SPORTYpay.

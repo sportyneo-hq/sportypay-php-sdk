@@ -1,6 +1,6 @@
 <?php
 
-namespace Sportyneo\SDK\Exceptions;
+namespace Sportypay\SDK\Exceptions;
 
 use Exception;
 

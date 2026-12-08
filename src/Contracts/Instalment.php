@@ -1,6 +1,6 @@
 <?php
 
-namespace Sportyneo\SDK\Contracts;
+namespace Sportypay\SDK\Contracts;
 
 use Illuminate\Validation\Rules\Enum as EnumRule;
 
