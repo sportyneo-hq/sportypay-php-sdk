@@ -37,7 +37,7 @@ Le SDK n'est pas encore publié sur Packagist : déclarez d'abord son dépôt Gi
 
 ```bash
 composer config repositories.sportypay-php-sdk vcs https://github.com/sportyneo-hq/sportypay-php-sdk
-composer require sportypay/php-sdk:dev-master
+composer require sportypay/php-sdk:dev-main
 ```
 
 Les changements sont listés dans le [CHANGELOG](CHANGELOG.md).

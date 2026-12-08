@@ -15,4 +15,4 @@ Endpoint notes live in `docs/` (`orders.md`, `shops.md`, `payments.md`, `sales-a
 
 ## Publishing
 
-`.github/workflows/github-mirror.yml` pushes this folder to `github.com/sportyneo-hq/sportypay-php-sdk` (`master`) when `main` changes. The monorepo's release tags are not pushed there: the SDK has no versions yet, and a date tag would rank above any future semantic version in Composer. List changes under "Unreleased" in `CHANGELOG.md`.
+`.github/workflows/github-mirror.yml` pushes this folder to `github.com/sportyneo-hq/sportypay-php-sdk` (`main`) when `main` changes. The monorepo's release tags are not pushed there: the SDK has no versions yet, and a date tag would rank above any future semantic version in Composer. List changes under "Unreleased" in `CHANGELOG.md`.
